@@ -1,0 +1,2 @@
+# Lumina
+Duolingo matematica/fisica
