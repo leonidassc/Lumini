@@ -1,16 +1,15 @@
 package com.example.lumini.controllers.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
+@AllArgsConstructor
+@Setter
 public class LessonResponse {
     private Long id;
     private String description;
 
-    public LessonResponse(final Long id, final String description) {
-        this.id = id;
-        this.description = description;
-
-    }
 
 }
