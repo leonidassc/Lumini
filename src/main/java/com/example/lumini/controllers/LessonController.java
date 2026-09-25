@@ -1,6 +1,8 @@
 package com.example.lumini.controllers;
 
 import com.example.lumini.controllers.dto.LessonResponse;
+import com.example.lumini.usecases.GetAllUseCase;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,22 +12,18 @@ import org.springframework.web.bind.annotation.RestController;
 //controller comunica direto com o front
 //rest padrao de comunicação entre aplicações, seja entre o back x back, back x front
 @RequestMapping("/api/v1/lessons")
+@RequiredArgsConstructor
 public class LessonController {
+
+    private final GetAllUseCase getAllUseCase;
+
 
     @GetMapping
     public ResponseEntity<LessonResponse> getAll() {
-        final LessonResponse lessonResponse = new LessonResponse(1l, "Lição de soma");
-
-
-
-
+        final LessonResponse lessonResponse = getAllUseCase.execute();
 
 
         return ResponseEntity.ok().body(lessonResponse);
     }
-
-
-
-
 }
 
