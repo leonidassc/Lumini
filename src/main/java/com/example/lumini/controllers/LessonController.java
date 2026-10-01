@@ -1,6 +1,7 @@
 package com.example.lumini.controllers;
 
 import com.example.lumini.controllers.dto.LessonResponse;
+import com.example.lumini.domain.Lesson;
 import com.example.lumini.usecases.GetAllUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -20,10 +21,10 @@ public class LessonController {
 
     @GetMapping
     public ResponseEntity<LessonResponse> getAll() {
-        final LessonResponse lessonResponse = getAllUseCase.execute();
+        final Lesson lesson = getAllUseCase.execute();
 
 
-        return ResponseEntity.ok().body(lessonResponse);
+        return ResponseEntity.ok().body(LessonResponse.fromDomain(lesson));
     }
 }
 
