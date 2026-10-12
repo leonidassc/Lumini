@@ -17,14 +17,60 @@ repositories {
 	mavenCentral()
 }
 
+ext {
+	set('springCloudVersion', "2025.1.2")
+	set('springModulithVersion', "2.0.0")
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+		mavenBom "org.springframework.modulith:spring-modulith-bom:${springModulithVersion}"
+	}
+}
+
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation('org.springframework.boot:spring-boot-starter-webmvc')
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
+
+	implementation('org.springframework.boot:spring-boot-starter-data-jpa')
+
+	implementation('org.springframework.retry:spring-retry:2.0.12')
+	implementation('org.springframework.boot:spring-boot-starter-aspectj')
+	implementation('org.springframework.boot:spring-boot-starter-cache')
+	implementation('com.github.ben-manes.caffeine:caffeine')
+
+	implementation('org.springframework.boot:spring-boot-starter-amqp')
+
+	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	implementation "io.debezium:debezium-api:3.0.8.Final"
+	implementation "io.debezium:debezium-embedded:3.0.8.Final"
+	implementation "io.debezium:debezium-connector-mysql:3.0.8.Final"
+
+	implementation 'org.springframework.modulith:spring-modulith-starter-core'
+	implementation 'org.springframework.modulith:spring-modulith-starter-jpa' // event publication registry
+
+	testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+
+	implementation('org.springframework.cloud:spring-cloud-starter-openfeign')
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation('org.springframework.amqp:spring-rabbit-test')
 	testCompileOnly 'org.projectlombok:lombok'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+configurations.all {
+	resolutionStrategy.eachDependency { details ->
+		if (details.requested.group == 'org.apache.kafka') {
+			details.useVersion '3.9.0'
+		}
+	}
 }
 
 tasks.named('test') {
