@@ -1,6 +1,6 @@
 package com.example.lumini.point.entities;
 
-import com.example.lumini.point.domain.Point;
+import com.example.lumini.point.domains.Point;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

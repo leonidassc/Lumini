@@ -1,6 +1,6 @@
 package com.example.lumini.point.gateways.point;
 
-import com.example.lumini.point.domain.Point;
+import com.example.lumini.point.domains.Point;
 import com.example.lumini.point.entities.PointEntity;
 import com.example.lumini.point.repositories.PointRepository;
 import lombok.RequiredArgsConstructor;

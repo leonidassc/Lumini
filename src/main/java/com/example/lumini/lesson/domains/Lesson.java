@@ -1,7 +1,9 @@
 package com.example.lumini.lesson.domains;
 
 import com.example.lumini.lesson.domains.enums.LessonStatus;
-import lombok.*;
+import lombok.Data;
+import lombok.Builder;
+import lombok.AllArgsConstructor;
 
 import java.time.LocalDateTime;
 
@@ -14,15 +16,6 @@ public class Lesson {
     private LessonStatus status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-
-    public Lesson(final String description, final LessonStatus status) {
-        this(null, description, status, null, null);
-    }
-
-    public void markAsDone() {
-        this.status = LessonStatus.DONE;
-        this.updatedAt = LocalDateTime.now();
-    }
 
     public void markAsInactive() {
         this.status = LessonStatus.INACTIVE;

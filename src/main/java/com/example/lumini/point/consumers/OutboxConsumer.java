@@ -1,8 +1,8 @@
-package com.example.lumini.reward.consumers;
+package com.example.lumini.point.consumers;
 
-import com.example.lumini.reward.consumers.dtos.OutboxConsumerDto;
-import com.example.lumini.reward.consumers.dtos.enums.EventStatus;
-import com.example.lumini.reward.usecases.DiscountPremium;
+import com.example.lumini.point.consumers.dtos.OutboxConsumerDto;
+import com.example.lumini.point.consumers.dtos.enums.EventStatus;
+import com.example.lumini.point.usecases.reward.DiscountPremium;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;

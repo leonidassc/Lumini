@@ -1,10 +1,10 @@
-package com.example.lumini.reward.usecases;
+package com.example.lumini.point.usecases.reward;
 
-import com.example.lumini.reward.domains.Reward;
-import com.example.lumini.reward.domains.enums.RewardType;
-import com.example.lumini.reward.gateways.point.PointApiGateway;
-import com.example.lumini.reward.gateways.reward.RewardGateway;
-import com.example.lumini.reward.usecases.execeptions.PointNotFoundException;
+import com.example.lumini.point.gateways.point.PointGateway;
+import com.example.lumini.point.usecases.exceptions.PointNotFoundException;
+import com.example.lumini.point.domains.Reward;
+import com.example.lumini.point.domains.enums.RewardType;
+import com.example.lumini.point.gateways.reward.RewardGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,8 +17,8 @@ public class DiscountPremium {
 
     private static final Integer LEVEL_ONE_TOTAL_POINT = 10;
 
+    private final PointGateway pointGateway;
     private final RewardGateway rewardGateway;
-    private final PointApiGateway pointApiGateway;
 
     @Transactional
     public void execute(final Long userId) {
@@ -29,14 +29,14 @@ public class DiscountPremium {
             return;
         }
 
-        final var point = pointApiGateway.getPointByUserId(userId)
+        final var point = pointGateway.findByUserId(userId)
                 .orElseThrow(() -> new PointNotFoundException(userId));
 
         final Reward reward = Reward.builder()
                 .userId(userId)
                 .build();
 
-        if (!hasEarnedPremiumDiscount(point.total())) {
+        if (!hasEarnedPremiumDiscount(point.getTotal())) {
             return;
         }
 

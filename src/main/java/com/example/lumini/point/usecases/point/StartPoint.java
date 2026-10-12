@@ -1,6 +1,6 @@
 package com.example.lumini.point.usecases.point;
 
-import com.example.lumini.point.domain.Point;
+import com.example.lumini.point.domains.Point;
 import com.example.lumini.point.gateways.point.PointGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

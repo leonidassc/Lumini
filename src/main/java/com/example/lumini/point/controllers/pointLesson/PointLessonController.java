@@ -3,7 +3,7 @@ package com.example.lumini.point.controllers.pointLesson;
 import com.example.lumini.point.controllers.pointLesson.dtos.CompletePointLessonResponse;
 import com.example.lumini.point.controllers.pointLesson.dtos.StartPointLessonRequest;
 import com.example.lumini.point.controllers.pointLesson.dtos.StartPointLessonResponse;
-import com.example.lumini.point.domain.PointLesson;
+import com.example.lumini.point.domains.PointLesson;
 import com.example.lumini.point.usecases.pointLesson.CompletePointLesson;
 import com.example.lumini.point.usecases.pointLesson.StartPointLesson;
 import lombok.RequiredArgsConstructor;

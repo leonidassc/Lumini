@@ -1,6 +1,6 @@
 package com.example.lumini.point.controllers.pointLesson.dtos;
 
-import com.example.lumini.point.domain.PointLesson;
+import com.example.lumini.point.domains.PointLesson;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record StartPointLessonRequest(@JsonProperty("lesson_id") Long lessonId,

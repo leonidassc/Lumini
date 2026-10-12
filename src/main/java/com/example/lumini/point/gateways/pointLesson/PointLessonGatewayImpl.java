@@ -1,7 +1,7 @@
 package com.example.lumini.point.gateways.pointLesson;
 
-import com.example.lumini.point.domain.PointLesson;
-import com.example.lumini.point.domain.enums.PointLessonStatus;
+import com.example.lumini.point.domains.PointLesson;
+import com.example.lumini.point.domains.enums.PointLessonStatus;
 import com.example.lumini.point.entities.PointLessonEntity;
 import com.example.lumini.point.repositories.PointLessonRepository;
 import lombok.RequiredArgsConstructor;

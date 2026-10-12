@@ -1,6 +1,6 @@
-package com.example.lumini.point.domain;
+package com.example.lumini.point.domains;
 
-import com.example.lumini.point.domain.enums.PointLessonStatus;
+import com.example.lumini.point.domains.enums.PointLessonStatus;
 import lombok.Builder;
 import lombok.Getter;
 

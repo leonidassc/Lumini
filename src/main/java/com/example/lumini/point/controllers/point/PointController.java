@@ -1,7 +1,7 @@
 package com.example.lumini.point.controllers.point;
 
 import com.example.lumini.point.controllers.point.dtos.FindByUserIdResponse;
-import com.example.lumini.point.domain.Point;
+import com.example.lumini.point.domains.Point;
 import com.example.lumini.point.usecases.point.FindByUserId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

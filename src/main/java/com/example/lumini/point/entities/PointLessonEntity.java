@@ -1,7 +1,7 @@
 package com.example.lumini.point.entities;
 
-import com.example.lumini.point.domain.PointLesson;
-import com.example.lumini.point.domain.enums.PointLessonStatus;
+import com.example.lumini.point.domains.PointLesson;
+import com.example.lumini.point.domains.enums.PointLessonStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

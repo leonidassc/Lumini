@@ -1,4 +1,4 @@
-package com.example.lumini.point.domain;
+package com.example.lumini.point.domains;
 
 import lombok.Builder;
 import lombok.Getter;

@@ -1,9 +1,9 @@
-package com.example.lumini.reward.gateways.reward;
+package com.example.lumini.point.gateways.reward;
 
-import com.example.lumini.reward.domains.Reward;
-import com.example.lumini.reward.domains.enums.RewardType;
-import com.example.lumini.reward.entities.RewardEntity;
-import com.example.lumini.reward.repositories.RewardRepository;
+import com.example.lumini.point.domains.Reward;
+import com.example.lumini.point.domains.enums.RewardType;
+import com.example.lumini.point.entities.RewardEntity;
+import com.example.lumini.point.repositories.RewardRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

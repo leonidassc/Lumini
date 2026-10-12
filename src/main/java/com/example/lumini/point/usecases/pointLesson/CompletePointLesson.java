@@ -1,8 +1,7 @@
 package com.example.lumini.point.usecases.pointLesson;
 
-import com.example.lumini.point.domain.Point;
-import com.example.lumini.point.domain.PointLesson;
-import com.example.lumini.point.domain.enums.PointLessonStatus;
+import com.example.lumini.point.domains.PointLesson;
+import com.example.lumini.point.domains.enums.PointLessonStatus;
 import com.example.lumini.point.gateways.pointLesson.PointLessonGateway;
 import com.example.lumini.point.usecases.exceptions.PointLessonNotFoundException;
 import com.example.lumini.point.usecases.point.EarnPoint;

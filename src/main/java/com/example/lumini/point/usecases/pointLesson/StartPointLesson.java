@@ -1,7 +1,7 @@
 package com.example.lumini.point.usecases.pointLesson;
 
-import com.example.lumini.point.domain.Point;
-import com.example.lumini.point.domain.PointLesson;
+import com.example.lumini.point.domains.Point;
+import com.example.lumini.point.domains.PointLesson;
 import com.example.lumini.point.gateways.lesson.LessonApiGateway;
 import com.example.lumini.point.gateways.pointLesson.PointLessonGateway;
 import com.example.lumini.point.gateways.user.UserApiGateway;

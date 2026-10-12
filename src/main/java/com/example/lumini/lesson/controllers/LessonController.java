@@ -19,7 +19,6 @@ public class LessonController {
     private final Create create;
     private final FindAll findAll;
     private final FindById findById;
-    private final DoneLesson doneLesson;
     private final InactiveLesson inactiveLesson;
 
     @GetMapping
@@ -36,20 +35,14 @@ public class LessonController {
     }
 
     @PostMapping
-    public ResponseEntity<LessonResponse> create(final @RequestBody LessonRequest lessonRequest) {
-        final Lesson lesson = create.execute(lessonRequest.toDomain());
-        return ResponseEntity.status(HttpStatus.CREATED).body(LessonResponse.fromDomain(lesson));
+    public ResponseEntity<LessonCreateResponse> create(final @RequestBody LessonCreateRequest lessonCreateRequest) {
+        final Lesson lesson = create.execute(lessonCreateRequest.toDomain());
+        return ResponseEntity.status(HttpStatus.CREATED).body(LessonCreateResponse.fromDomain(lesson));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> inactiveLesson(final @PathVariable Long id) {
         inactiveLesson.execute(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @PatchMapping("/{id}/done")
-    public ResponseEntity<Void> doneLesson(final @PathVariable Long id) {
-        doneLesson.execute(id);
-        return ResponseEntity.ok().build();
     }
 }

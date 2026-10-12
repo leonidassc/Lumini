@@ -1,7 +1,7 @@
-package com.example.lumini.reward.entities;
+package com.example.lumini.point.entities;
 
-import com.example.lumini.reward.domains.Reward;
-import com.example.lumini.reward.domains.enums.RewardType;
+import com.example.lumini.point.domains.Reward;
+import com.example.lumini.point.domains.enums.RewardType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,4 +1,4 @@
-package com.example.lumini.point.domain.enums;
+package com.example.lumini.point.domains.enums;
 
 public enum PointLessonStatus {
     RESTARTED,

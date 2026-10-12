@@ -1,6 +1,6 @@
-package com.example.lumini.reward.domains;
+package com.example.lumini.point.domains;
 
-import com.example.lumini.reward.domains.enums.RewardType;
+import com.example.lumini.point.domains.enums.RewardType;
 import lombok.Builder;
 import lombok.Getter;
 

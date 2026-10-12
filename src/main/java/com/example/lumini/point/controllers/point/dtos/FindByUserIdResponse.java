@@ -1,6 +1,6 @@
 package com.example.lumini.point.controllers.point.dtos;
 
-import com.example.lumini.point.domain.Point;
+import com.example.lumini.point.domains.Point;
 
 import java.time.LocalDateTime;
 

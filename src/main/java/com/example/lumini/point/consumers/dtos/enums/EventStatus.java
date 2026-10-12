@@ -1,4 +1,4 @@
-package com.example.lumini.reward.consumers.dtos.enums;
+package com.example.lumini.point.consumers.dtos.enums;
 
 public enum EventStatus {
     DONE;
