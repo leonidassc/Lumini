@@ -15,7 +15,6 @@ public class Point {
     private LocalDateTime updatedAt;
 
     private final Integer MIN_POINT = 1;
-    private final Integer FIRST_LEVEL_POINT = 10;
 
     public void earn() {
         this.total += MIN_POINT;
@@ -24,9 +23,5 @@ public class Point {
 
     public void start() {
         this.total = MIN_POINT;
-    }
-
-    public Boolean hasReachingFirstLevel() {
-        return FIRST_LEVEL_POINT.equals(this.total);
     }
 }

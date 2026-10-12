@@ -1,6 +1,6 @@
-package com.example.lumini.lesson.exceptions;
+package com.example.lumini.lesson.controllers.advice;
 
-import com.example.lumini.lesson.exceptions.dtos.ExceptionResponse;
+import com.example.lumini.lesson.controllers.advice.dtos.ExceptionResponse;
 import com.example.lumini.lesson.usecases.exceptions.LessonNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ControllerAdvice
-public class GlobalControllerExceptionHandler {
+public class LessonControllerExceptionHandler {
 
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(LessonNotFoundException.class)

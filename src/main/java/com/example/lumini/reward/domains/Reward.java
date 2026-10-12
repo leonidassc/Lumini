@@ -9,9 +9,14 @@ import java.time.LocalDateTime;
 @Builder
 @Getter
 public class Reward {
-    private final Long id;
-    private final RewardType type;
-    private final Long userId;
-    private final LocalDateTime createdAt;
-    private final LocalDateTime updatedAt;
+    private Long id;
+    private RewardType type;
+    private Long userId;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public void earnPremiumDiscount() {
+        this.type = RewardType.DISCOUNT_PREMIUM;
+        this.updatedAt = LocalDateTime.now();
+    }
 }

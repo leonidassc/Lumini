@@ -25,13 +25,11 @@ public class CompletePointLesson {
         final PointLesson pointLesson = pointLessonGateway.findByIdAndStatus(id, PointLessonStatus.STARTED)
                         .orElseThrow(() -> new PointLessonNotFoundException(id));
 
-        final Point point = earnPoint.execute(pointLesson.getUserId());
+        earnPoint.execute(pointLesson.getUserId());
 
         final PointLesson pointLessonSaved = pointLessonGateway.save(pointLesson.markCompleted());
 
-        if (point.hasReachingFirstLevel()) {
-            outboxService.save(pointLessonSaved, OutboxEvent.LEVEL_ONE_REACHING);
-        }
+        outboxService.save(pointLessonSaved, OutboxEvent.LESSON_COMPLETED);
 
         return pointLessonSaved;
     }
