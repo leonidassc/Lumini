@@ -5,14 +5,18 @@ import com.example.lumini.domain.Lesson;
 import com.example.lumini.gateways.LessonGateway;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+
 @RequiredArgsConstructor
 @Service
 public class GetAllUseCase {
     private final LessonGateway lessonGateway;
-    public Lesson execute(){
-        final Lesson lesson = lessonGateway.getAll();
+    public List<Lesson> execute(){
+        final List<Lesson> lesson = lessonGateway.getAll();
 
         return lesson;
     }
+
 
 }

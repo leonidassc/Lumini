@@ -1,5 +1,6 @@
 package com.example.lumini.entities;
 
+import com.example.lumini.domain.Lesson;
 import jakarta.persistence.*;
 
 @Entity
@@ -16,5 +17,8 @@ public class LessonEntity {
     public LessonEntity(Long id, String description){
         this.id = id;
         this.description = description;
+    }
+    public Lesson toDomain(){
+        return new Lesson(id, description);
     }
 }
