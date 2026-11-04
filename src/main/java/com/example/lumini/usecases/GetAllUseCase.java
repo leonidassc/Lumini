@@ -12,6 +12,7 @@ import java.util.List;
 @Service
 public class GetAllUseCase {
     private final LessonGateway lessonGateway;
+
     public List<Lesson> execute(){
         final List<Lesson> lesson = lessonGateway.getAll();
 
