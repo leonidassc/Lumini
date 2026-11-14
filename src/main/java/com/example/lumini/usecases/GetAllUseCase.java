@@ -1,6 +1,5 @@
 package com.example.lumini.usecases;
 
-import com.example.lumini.controllers.dto.LessonResponse;
 import com.example.lumini.domain.Lesson;
 import com.example.lumini.gateways.LessonGateway;
 import lombok.RequiredArgsConstructor;
