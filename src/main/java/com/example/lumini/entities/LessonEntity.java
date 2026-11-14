@@ -18,7 +18,15 @@ public class LessonEntity {
         this.id = id;
         this.description = description;
     }
+
+    public LessonEntity(String description){
+        this.description = description;
+    }
     public Lesson toDomain(){
         return new Lesson(id, description);
     }
+    public static LessonEntity fromDomain(Lesson lesson){
+        return new LessonEntity(lesson.getDescription());
+    }
+
 }
