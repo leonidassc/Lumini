@@ -6,6 +6,7 @@ import com.example.lumini.domain.Lesson;
 import com.example.lumini.usecases.CreateUseCase;
 import com.example.lumini.usecases.GetAllUseCase;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,7 +33,7 @@ public class LessonController {
     public ResponseEntity<LessonResponse> create(final @RequestBody CreateLessonRequest createLessonRequest) {
         final Lesson lessonToCreate = new Lesson(null, createLessonRequest.getDescription());
         final Lesson lesson = createUseCase.execute(lessonToCreate);
-
+        return ResponseEntity.status(HttpStatus.CREATED).body(LessonResponse.fromDomain(lesson));
     }
 
 
