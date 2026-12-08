@@ -5,6 +5,7 @@ import com.example.lumini.controllers.dto.LessonResponse;
 import com.example.lumini.domain.Lesson;
 import com.example.lumini.usecases.CreateUseCase;
 import com.example.lumini.usecases.GetAllUseCase;
+import com.example.lumini.usecases.GetById;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,7 @@ public class LessonController {
 
     private final GetAllUseCase getAllUseCase;
     private final CreateUseCase createUseCase;
+    private final GetById getById;
 
     @GetMapping
     public ResponseEntity<List<LessonResponse>> getAll() {
@@ -36,6 +38,11 @@ public class LessonController {
         return ResponseEntity.status(HttpStatus.CREATED).body(LessonResponse.fromDomain(lesson));
     }
 
-
+    @GetMapping("/{id}")
+    public ResponseEntity<LessonResponse> getById(final @PathVariable("id") Long id){
+        final Lesson lesson = getById.execute(id);
+        final LessonResponse lessonResponse = LessonResponse.fromDomain(lesson);
+        return ResponseEntity.ok().body(lessonResponse);
+    }
 }
 
