@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CreateUseCase {
     private final LessonGateway lessonGateway;
+
     public Lesson execute(final Lesson lesson){
         return lessonGateway.save(lesson);
     }

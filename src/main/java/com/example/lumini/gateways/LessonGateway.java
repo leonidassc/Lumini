@@ -21,4 +21,8 @@ public class LessonGateway {
      public Lesson save(final Lesson lesson){
          return lessonRepository.save(LessonEntity.fromDomain(lesson)).toDomain();
      }
+
+     public Lesson findById(final Long id){
+        return lessonRepository.findById(id).get().toDomain();
+     }
 }
