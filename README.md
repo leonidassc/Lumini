@@ -31,32 +31,30 @@ O Gradle Wrapper já está incluído; não é necessário instalar o Gradle sepa
 
 1. Clone o repositório e entre na pasta do projeto:
 
-   ```bash
-   git clone https://github.com/leonidassc/Lumina.git
-   cd Lumina
-   ```
+```bash
+git clone https://github.com/leonidassc/Lumini.git
+cd Lumini
+```
 
 2. Crie o banco de dados no MySQL:
 
-   ```sql
-   CREATE DATABASE lumini;
-   ```
+```sql
+CREATE DATABASE lumini;
+```
 
-3. Configure as variáveis de ambiente da conexão. No PowerShell:
+3. Defina a senha do seu MySQL. No PowerShell:
 
-   ```powershell
-   $env:SPRING_DATASOURCE_URL = "jdbc:mysql://localhost:3306/lumini?allowPublicKeyRetrieval=true&useSSL=false"
-   $env:SPRING_DATASOURCE_USERNAME = "root"
-   $env:SPRING_DATASOURCE_PASSWORD = "sua_senha"
-   ```
+```powershell
+$env:DB_PASSWORD = "sua_senha"
+```
 
-   Ajuste usuário e senha conforme a configuração do seu MySQL. O Spring Boot também pode receber essas configurações por outros mecanismos de configuração de ambiente.
+O usuário padrão é `root`. Se o seu for outro, altere o `application.properties`.
 
 4. Inicie a aplicação:
 
-   ```powershell
-   .\gradlew.bat bootRun
-   ```
+```powershell
+.\gradlew.bat bootRun
+```
 
 A API ficará disponível em `http://localhost:8080`.
 
@@ -128,32 +126,28 @@ curl http://localhost:8080/api/v1/lessons/1
 
 Resposta: `200 OK`, com o objeto da aula no mesmo formato apresentado na criação.
 
-## Testes
-
-Execute os testes automatizados com:
-
-```powershell
-.\gradlew.bat test
-```
-
 ## Estrutura do projeto
 
 ```text
 src/
-├── main/
-│   ├── java/com/example/lumini/
-│   │   ├── controllers/  # Endpoints REST e objetos de requisição/resposta
-│   │   ├── domain/       # Modelo de domínio
-│   │   ├── entities/     # Entidades persistidas pelo JPA
-│   │   ├── gateways/     # Integração entre casos de uso e repositório
-│   │   ├── repositories/ # Acesso aos dados
-│   │   └── usecases/     # Operações da aplicação
-│   └── resources/
-│       └── application.properties
-└── test/
-    └── java/             # Testes automatizados
+└── main/
+    ├── java/com/example/lumini/
+    │   ├── controllers/  # Endpoints REST e objetos de requisição/resposta
+    │   ├── domain/       # Modelo de domínio
+    │   ├── entities/     # Entidades persistidas pelo JPA
+    │   ├── gateways/     # Integração entre casos de uso e repositório
+    │   ├── repositories/ # Acesso aos dados
+    │   └── usecases/     # Operações da aplicação
+    └── resources/
+        └── application.properties
 ```
+
+## Sobre o desenvolvimento
+
+Projeto colaborativo, desenvolvido em pareamento com um amigo desenvolvedor.
+Ele orientou a arquitetura, eu escrevi o código durante as sessões e implementei uma parte sozinho.
 
 ## Estado atual
 
 A API implementa criação e consulta de aulas. Ainda não há endpoints para atualizar ou excluir aulas. A tabela é gerenciada pelo Hibernate usando a configuração atual do projeto; o banco de dados `lumini` precisa existir antes de iniciar a aplicação.
+ 
