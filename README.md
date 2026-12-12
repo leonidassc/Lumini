@@ -1,8 +1,12 @@
 # Lumini
 
-API REST para organizar aulas de matemática e física. O projeto está em desenvolvimento e, atualmente, permite cadastrar aulas e consultar uma aula específica ou a lista completa.
+Plataforma de aprendizagem de Matemática e Física inspirada no formato do Duolingo, com proposta gamificada (XP e ranking). O projeto está em desenvolvimento, e este repositório contém o back-end: uma API REST para cadastrar e consultar aulas.
 
-## Funcionalidades
+## Visão do projeto
+
+O objetivo é que o estudante aprenda Matemática e Física em lições curtas e ganhe XP ao avançar, com ranking entre os usuários. A construção começa pelo back-end, e a gamificação ainda não está implementada. O que existe hoje e o que está planejado estão separados abaixo.
+
+## Funcionalidades atuais
 
 - Cadastrar uma aula com sua descrição.
 - Listar todas as aulas cadastradas.
@@ -149,5 +153,10 @@ Ele orientou a arquitetura, eu escrevi o código durante as sessões e implement
 
 ## Estado atual
 
-A API implementa criação e consulta de aulas. Ainda não há endpoints para atualizar ou excluir aulas. A tabela é gerenciada pelo Hibernate usando a configuração atual do projeto; o banco de dados `lumini` precisa existir antes de iniciar a aplicação.
- 
+A API implementa criação e consulta de aulas. A tabela é gerenciada pelo Hibernate usando a configuração atual do projeto; o banco de dados `lumini` precisa existir antes de iniciar a aplicação.
+
+## Planejado
+
+- Tratamento de erro `404 Not Found` ao buscar uma aula inexistente.
+- Endpoints para atualizar e excluir aulas.
+- Gamificação: XP por lição concluída e ranking de usuários.
