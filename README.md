@@ -1,6 +1,8 @@
 # Lumini
 
-Plataforma de aprendizagem de Matemática e Física inspirada no formato do Duolingo, com proposta gamificada (XP e ranking). O projeto está em desenvolvimento, e este repositório contém o back-end: uma API REST para cadastrar e consultar aulas.
+Plataforma de aprendizagem de Matemática e Física com proposta de gamificação, inspirada em elementos de plataformas como o Duolingo. Entre os recursos planejados estão XP e ranking.
+
+O projeto está em desenvolvimento, e este repositório contém o back-end: uma API REST para cadastro, listagem e consulta de aulas.
 
 ## Visão do projeto
 
@@ -130,18 +132,29 @@ curl http://localhost:8080/api/v1/lessons/1
 
 Resposta: `200 OK`, com o objeto da aula no mesmo formato apresentado na criação.
 
-## Estrutura do projeto
+## Arquitetura
+
+A aplicação utiliza uma organização em camadas, com separação de responsabilidades inspirada em conceitos de Clean Architecture.
+
+O diagrama apresenta o fluxo de uma requisição pelas principais camadas da aplicação, desde o Controller até o Repository e o MySQL, mantendo o domínio isolado dos detalhes de persistência.
+
+<p align="center">
+  <img src="assets/diagrama-arquitetura.png"
+       alt="Arquitetura em camadas do Lumini"
+       width="750">
+</p>
+## Estrutura do projeto 
 
 ```text
 src/
 └── main/
     ├── java/com/example/lumini/
-    │   ├── controllers/  # Endpoints REST e objetos de requisição/resposta
-    │   ├── domain/       # Modelo de domínio
-    │   ├── entities/     # Entidades persistidas pelo JPA
-    │   ├── gateways/     # Integração entre casos de uso e repositório
-    │   ├── repositories/ # Acesso aos dados
-    │   └── usecases/     # Operações da aplicação
+    │   ├── controllers/ 
+    │   ├── domain/       
+    │   ├── entities/     
+    │   ├── gateways/     
+    │   ├── repositories/ 
+    │   └── usecases/     
     └── resources/
         └── application.properties
 ```
