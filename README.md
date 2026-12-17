@@ -141,7 +141,7 @@ O diagrama apresenta o fluxo de uma requisição pelas principais camadas da apl
 <p align="center">
   <img src="assets/diagrama-arquitetura.png"
        alt="Arquitetura em camadas do Lumini"
-       width="750">
+       width="650">
 </p>
 ## Estrutura do projeto 
 
